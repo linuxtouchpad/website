@@ -12,3 +12,126 @@
 .img-large img {
   max-width: 450px;
 }
+
+.rfc-tags {
+  display: block;
+  margin: 0.25rem 0 0.35rem 0;
+}
+
+.rfc-tag {
+  display: inline-block;
+  font-size: 0.78em;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  margin: 0 4px 2px 0;
+  vertical-align: middle;
+}
+
+.rfc-tag-compositor {
+  background-color: #fbf3e4;
+  border-color: #dfb97a;
+  color: #92400e;
+}
+
+.rfc-tag-libinput {
+  background-color: #f9e6dd;
+  border-color: #d49e88;
+  color: #7c2d12;
+}
+
+.rfc-tag-wayland {
+  background-color: #e6f6ec;
+  border-color: #a7d7bc;
+  color: #14532d;
+}
+
+.rfc-tag-toolkit {
+  background-color: #f9e9ee;
+  border-color: #e2b9c5;
+  color: #88394f;
+}
+
+.rfc-tag-kernel {
+  background-color: #eef1f5;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.rfc-tag-desktop {
+  background-color: #eef0fb;
+  border-color: #c7ccf0;
+  color: #3730a3;
+}
+
+.rfc-tag-date {
+  font-size: 0.78rem;
+  background-color: #eef1f5;
+  border-color: #cbd5e1;
+  color: #475569;
+  margin: 0;
+}
+
+.heading-with-tag {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.post-list > li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.post-list .rfc-tag-date {
+  flex: 0 0 6.2rem;
+  text-align: center;
+  margin: 0;
+  white-space: nowrap;
+  position: relative;
+  top: -1px;
+}
+
+.post-list h3 {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.post-list .post-link {
+  font-size: 1.15rem;
+}
+
+@media screen and (max-width: 600px) {
+  .post-list > li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .post-list .rfc-tag-date {
+    flex: none;
+    top: 0;
+  }
+}
+
+.rfc-questions > li {
+  margin-bottom: 1.1rem;
+}
+
+.post-header {
+  margin-bottom: 22px;
+}
+
+.post-disclosure {
+  font-size: 14px;
+  font-style: italic;
+  color: #828282;
+  margin-top: -18px;
+  margin-bottom: 24px;
+}

@@ -6,6 +6,7 @@ permalink: /resources/
 
 ## Core Projects
 
+- [https://github.com/linuxtouchpad/libtouchpadphysics](https://github.com/linuxtouchpad/libtouchpadphysics) - proposed zero-syscall C11 library and Rust crates for shared touchpad physics, VSync-aligned inertial scrolling, and optional capacitive palm assist in Wayland compositors
 - [https://code.launchpad.net/mtdev](https://code.launchpad.net/mtdev) - converts kernel events to modern slotted B type events
 - [https://gitlab.freedesktop.org/libinput/libinput](https://gitlab.freedesktop.org/libinput/libinput) - the workhorse of touchpad hardware unification
 - [https://gitlab.freedesktop.org/xorg/xserver](https://gitlab.freedesktop.org/xorg/xserver) - the most well-established graphical environment on Linux

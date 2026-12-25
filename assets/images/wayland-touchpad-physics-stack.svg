@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 556" width="740" height="556" role="img" aria-labelledby="title desc">
+  <title id="title">Where touchpad physics belongs in the Wayland stack</title>
+  <desc id="desc">Simplified diagram of the Wayland touchpad stack showing raw touchpad events entering libtouchpadphysics alongside libinput inside the Wayland compositor, which owns VBlank, window focus, and modifiers, before sending uniform scroll and inertia to UI toolkits.</desc>
+
+  <defs>
+    <style>
+      text {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+        font-style: normal;
+      }
+      .mono {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-style: normal;
+      }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="740" height="556" rx="14" fill="#ffffff" />
+
+  <!-- ===================================================================== -->
+  <!-- 1. LINUX KERNEL                                                       -->
+  <!-- ===================================================================== -->
+  <rect x="20" y="20" width="700" height="86" rx="12" fill="#eef1f5" stroke="#d4dce5" stroke-width="1.2" />
+  <text x="38" y="45" font-size="13" font-weight="700" fill="#64748b" letter-spacing="0.4">LINUX KERNEL</text>
+
+  <rect x="38" y="56" width="380" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="228" y="79" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">Touchpad (evdev contacts + optional hidraw)</text>
+
+  <rect x="434" y="56" width="268" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="568" y="79" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">Mice, keyboards, tablets</text>
+
+  <!-- Arrows: Kernel -> Compositor -->
+  <line x1="228" y1="106" x2="228" y2="128" stroke="#1f7a4c" stroke-width="2.4" />
+  <polygon points="222,126 234,126 228,136" fill="#1f7a4c" />
+
+  <line x1="568" y1="106" x2="568" y2="128" stroke="#64748b" stroke-width="2" />
+  <polygon points="562.5,126 573.5,126 568,136" fill="#64748b" />
+
+  <!-- ===================================================================== -->
+  <!-- 2. WAYLAND COMPOSITOR                                                 -->
+  <!-- ===================================================================== -->
+  <rect x="20" y="138" width="700" height="242" rx="12" fill="#fbf3e4" stroke="#e4cca2" stroke-width="1.4" />
+  <text x="38" y="164" font-size="13" font-weight="700" fill="#b45309" letter-spacing="0.4">WAYLAND COMPOSITOR</text>
+  <text x="702" y="164" text-anchor="end" font-size="12.5" fill="#78716c">examples: mutter, kwin, wlroots, cosmic-comp, niri</text>
+
+  <!-- Compositor-only state pills -->
+  <rect x="38" y="178" width="664" height="44" rx="9" fill="#fffaf0" stroke="#dfb97a" stroke-width="1.2" stroke-dasharray="5,3" />
+  <text x="52" y="204.5" font-size="12" font-weight="700" fill="#92400e">Uniquely provides:</text>
+
+  <rect x="176" y="187" width="154" height="26" rx="13" fill="#fef0d5" stroke="#dfb97a" stroke-width="1" />
+  <text x="253" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#78350f">VBlank clock (VSync)</text>
+
+  <rect x="340" y="187" width="116" height="26" rx="13" fill="#fef0d5" stroke="#dfb97a" stroke-width="1" />
+  <text x="398" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#78350f">Window focus</text>
+
+  <rect x="466" y="187" width="224" height="26" rx="13" fill="#fef0d5" stroke="#dfb97a" stroke-width="1" />
+  <text x="578" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#78350f">XKB modifiers (Ctrl / Alt / Super)</text>
+
+  <!-- Connector: Only here -> libtouchpadphysics -->
+  <line x1="228" y1="222" x2="228" y2="239" stroke="#b45309" stroke-width="2.2" />
+  <polygon points="222.5,237 233.5,237 228,246" fill="#b45309" />
+
+  <!-- Left card: libtouchpadphysics -->
+  <rect x="38" y="248" width="380" height="114" rx="10" fill="#e6f6ec" stroke="#1f7a4c" stroke-width="2" />
+  <text x="54" y="276" class="mono" font-size="16" font-weight="700" fill="#14532d">libtouchpadphysics</text>
+  <rect x="322" y="260" width="82" height="22" rx="11" fill="#1f7a4c" />
+  <text x="363" y="275" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#ffffff">PROPOSED</text>
+
+  <text x="54" y="302" font-size="13" font-weight="600" fill="#1e293b">VSync scroll, inertia, palm &amp; pointer physics</text>
+  <text x="54" y="324" font-size="12.5" fill="#334155">Zero-syscall C11 / Rust library</text>
+  <text x="54" y="344" font-size="12.5" fill="#166534">Think of it as libxkbcommon for touchpads</text>
+
+  <!-- Right card: libinput -->
+  <rect x="434" y="248" width="268" height="114" rx="10" fill="#f9e6dd" stroke="#d49e88" stroke-width="1.5" />
+  <text x="450" y="276" class="mono" font-size="16" font-weight="700" fill="#7c2d12">libinput</text>
+  <rect x="598" y="260" width="90" height="22" rx="11" fill="#b86b52" />
+  <text x="643" y="275" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#ffffff">UNCHANGED</text>
+
+  <text x="450" y="302" font-size="13" fill="#431407">Mice, keyboards, tablets, quirks</text>
+  <line x1="450" y1="316" x2="686" y2="316" stroke="#e4baa8" stroke-width="1" />
+  <text x="450" y="336" font-size="12" font-weight="600" fill="#9a3412">Cannot own inertia by design:</text>
+  <text x="450" y="352" font-size="12" fill="#57534e">no VBlank, focus, or XKB modifiers</text>
+
+  <!-- ===================================================================== -->
+  <!-- TRANSITION: COMPOSITOR -> TOOLKITS                                    -->
+  <!-- ===================================================================== -->
+  <line x1="228" y1="380" x2="228" y2="413" stroke="#1f7a4c" stroke-width="2.6" />
+  <polygon points="221.5,411 234.5,411 228,422" fill="#1f7a4c" />
+
+  <text x="246" y="406" font-size="13" font-weight="600" fill="#14532d">One consistent 1:1 scroll &amp; inertia stream (wl_pointer)</text>
+
+  <!-- ===================================================================== -->
+  <!-- 3. UI TOOLKITS & APPS                                                 -->
+  <!-- ===================================================================== -->
+  <rect x="20" y="424" width="700" height="114" rx="12" fill="#f9e9ee" stroke="#e2b9c5" stroke-width="1.3" />
+  <text x="38" y="449" font-size="13" font-weight="700" fill="#be4b68" letter-spacing="0.4">UI TOOLKITS &amp; APPS</text>
+
+  <!-- Toolkit chips -->
+  <rect x="38" y="460" width="64" height="26" rx="13" fill="#ffffff" stroke="#e2b9c5" stroke-width="1" />
+  <text x="70" y="477" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">GTK</text>
+
+  <rect x="112" y="460" width="84" height="26" rx="13" fill="#ffffff" stroke="#e2b9c5" stroke-width="1" />
+  <text x="154" y="477" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">Qt / KDE</text>
+
+  <rect x="206" y="460" width="78" height="26" rx="13" fill="#ffffff" stroke="#e2b9c5" stroke-width="1" />
+  <text x="245" y="477" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">Firefox</text>
+
+  <rect x="294" y="460" width="160" height="26" rx="13" fill="#ffffff" stroke="#e2b9c5" stroke-width="1" />
+  <text x="374" y="477" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">Chromium / Electron</text>
+
+  <rect x="464" y="460" width="62" height="26" rx="13" fill="#ffffff" stroke="#e2b9c5" stroke-width="1" />
+  <text x="495" y="477" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">Iced</text>
+
+  <rect x="536" y="460" width="72" height="26" rx="13" fill="#ffffff" stroke="#e2b9c5" stroke-width="1" />
+  <text x="572" y="477" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">GPUI</text>
+
+  <rect x="618" y="460" width="84" height="26" rx="13" fill="#ffffff" stroke="#e2b9c5" stroke-width="1" />
+  <text x="660" y="477" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">Terminals</text>
+
+  <!-- Concise summary lines -->
+  <text x="38" y="507" font-size="12.5" font-weight="600" fill="#166534">Owns content physics: rubber-banding, nested scroll, CSS snap points</text>
+  <text x="38" y="525" font-size="12.5" fill="#88394f">Cannot unify input physics: no raw contacts, and per-toolkit inertia splits apps</text>
+</svg>

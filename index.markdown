@@ -12,14 +12,21 @@ layout: home
 
 If you've ever been frustrated with the touchpad experience on Linux and subsequently felt like taking a deep dive to fix it yourself, you're not alone! This guide exists to help you find kindred engineers, and the quickest possible path to efficacy in a complex software stack.
 
-## How can I help?
+## [RFC: A shared touchpad physics layer for Wayland]({% link _posts/2027-01-01-rfc-shared-touchpad-physics-wayland.markdown %}) <span class="rfc-tag rfc-tag-date">Jan 1, 2027</span>
+{: .heading-with-tag}
 
-Donate to the <a href="https://github.com/sponsors/gitclear">Linux Touchpad Like a MacBook Pro</a> fund. More than 120 people are chipping in monthly to hire community-sponsored engineers to methodically improve the software stack.
+Smooth scrolling, inertial momentum, and reliable palm rejection still fall into an ownership gap between `libinput`, Wayland compositors, and UI toolkits. We're proposing a shared touchpad physics library that lives inside the compositor alongside `libinput` (never replacing it), paired with a way for capable touchpads to go beyond lowest-common-denominator `evdev` data.
 
-If you're a software engineer with experience in C, C++ or another systems language like Zig or Rust, come talk to us on the <a href="{{ site.ltp.forum_url }}">forum</a> or in <a href="{{ site.ltp.discord_url }}">Discord chat</a>. We'd love to hear about your passion project or touchpad quirk that you're interested in fixing.
+We built [`libtouchpadphysics`](https://github.com/linuxtouchpad/libtouchpadphysics) in C11 and Rust as a working reference implementation running today in `cosmic-comp`. Before the design settles, we'd love feedback from Wayland compositor, `libinput`, kernel, and toolkit maintainers on whether this is the right shape for the stack.
 
-## Who are some of the key people?
+- **RFC:** [A shared touchpad physics layer for Wayland compositors]({% link _posts/2027-01-01-rfc-shared-touchpad-physics-wayland.markdown %})
+- **Try the code:** [libtouchpadphysics](https://github.com/linuxtouchpad/libtouchpadphysics) and the [COSMIC `touchpadphysics` branch](https://github.com/canadaduane/cosmic-comp/tree/touchpadphysics)
+- **Join the conversation:** [RFC discussion thread on GitHub](https://github.com/linuxtouchpad/discussion/discussions/14)
 
-There are many generous people involved who've spent years making touchpad on the Linux possible. Today, there are a handful of <a href="{% link community.markdown %}">people</a> involved in maintaining and adding new features--Peter Hutterer, Bill Harding, Povilas Kanapickas, and José Exposito for example.
+## How you can help
+
+- **Bring it to another compositor:** Help prototype `libtouchpadphysics` in `mutter`, `kwin`, `wlroots`, or `niri`, or test the `cosmic-comp` branch on different laptops and display refresh rates.
+- **Add hardware support:** Help map raw `hidraw` capacitance data and firmware dead zones for other laptop controllers (Elan, Synaptics, Goodix, etc.) so more hardware can go beyond lowest-common-denominator `evdev`.
+- **Tackle another touchpad quirk:** Working on a kernel HID driver, a `libinput` patch, or your own tool? Say hello on the [forum]({{ site.ltp.forum_url }}) or in [Discord chat]({{ site.ltp.discord_url }}), or browse our [Docs]({% link docs.markdown %}) and [Resources]({% link resources.markdown %}).
 
 # Posts

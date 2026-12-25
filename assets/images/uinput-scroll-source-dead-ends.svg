@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 364" width="740" height="364" role="img" aria-labelledby="title desc">
+  <title id="title">Why a userspace uinput daemon cannot cleanly emit Wayland finger scrolling</title>
+  <desc id="desc">Comparison of three failed uinput virtual device paths (mouse wheel, TrackPoint, fake raw touchpad) against native compositor emission of WL_POINTER_AXIS_SOURCE_FINGER via libtouchpadphysics.</desc>
+
+  <defs>
+    <style>
+      text {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+        font-style: normal;
+      }
+      .mono {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-style: normal;
+      }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="740" height="364" rx="14" fill="#ffffff" />
+
+  <!-- Column headers -->
+  <text x="123" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b" letter-spacing="0.4">INPUT SOURCE</text>
+  <text x="333" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b" letter-spacing="0.4">WAYLAND AXIS SOURCE</text>
+  <text x="488" y="27" font-size="12" font-weight="700" fill="#64748b" letter-spacing="0.4">RESULT IN APPS</text>
+
+  <!-- ===================================================================== -->
+  <!-- ROW 1: Virtual mouse wheel (BAD)                                      -->
+  <!-- ===================================================================== -->
+  <rect x="20" y="38" width="700" height="62" rx="12" fill="#f9e9ee" stroke="#e2b9c5" stroke-width="1.3" />
+
+  <rect x="32" y="47" width="182" height="44" rx="8" fill="#ffffff" stroke="#e2b9c5" stroke-width="1" />
+  <text x="123" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">uinput mouse wheel</text>
+  <text x="123" y="83" text-anchor="middle" class="mono" font-size="11" fill="#475569">REL_WHEEL_HI_RES</text>
+
+  <line x1="217" y1="69" x2="236" y2="69" stroke="#be4b68" stroke-width="2" />
+  <polygon points="234,64 243,69 234,74" fill="#be4b68" />
+
+  <rect x="245" y="47" width="176" height="44" rx="8" fill="#ffffff" stroke="#e2b9c5" stroke-width="1" />
+  <text x="333" y="66" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#88394f">SOURCE_WHEEL</text>
+  <text x="333" y="83" text-anchor="middle" font-size="11.5" fill="#475569">via libinput</text>
+
+  <line x1="424" y1="69" x2="443" y2="69" stroke="#be4b68" stroke-width="2" />
+  <polygon points="441,64 450,69 441,74" fill="#be4b68" />
+
+  <!-- Red X badge -->
+  <circle cx="466" cy="69" r="11" fill="#be4b68" />
+  <line x1="461.5" y1="64.5" x2="470.5" y2="73.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="470.5" y1="64.5" x2="461.5" y2="73.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+
+  <text x="486" y="65" font-size="12.5" font-weight="700" fill="#88394f">Standstill lurch &amp; broken 2D pan</text>
+  <text x="486" y="82" font-size="11.5" fill="#475569">libinput wheel threshold resets axes</text>
+
+  <!-- ===================================================================== -->
+  <!-- ROW 2: Virtual TrackPoint (BAD)                                       -->
+  <!-- ===================================================================== -->
+  <rect x="20" y="110" width="700" height="62" rx="12" fill="#f9e9ee" stroke="#e2b9c5" stroke-width="1.3" />
+
+  <rect x="32" y="119" width="182" height="44" rx="8" fill="#ffffff" stroke="#e2b9c5" stroke-width="1" />
+  <text x="123" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">uinput TrackPoint</text>
+  <text x="123" y="155" text-anchor="middle" class="mono" font-size="11" fill="#475569">BTN_MIDDLE + REL_X/Y</text>
+
+  <line x1="217" y1="141" x2="236" y2="141" stroke="#be4b68" stroke-width="2" />
+  <polygon points="234,136 243,141 234,146" fill="#be4b68" />
+
+  <rect x="245" y="119" width="176" height="44" rx="8" fill="#ffffff" stroke="#e2b9c5" stroke-width="1" />
+  <text x="333" y="138" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#88394f">SOURCE_CONTINUOUS</text>
+  <text x="333" y="155" text-anchor="middle" font-size="11.5" fill="#475569">via libinput</text>
+
+  <line x1="424" y1="141" x2="443" y2="141" stroke="#be4b68" stroke-width="2" />
+  <polygon points="441,136 450,141 441,146" fill="#be4b68" />
+
+  <!-- Red X badge -->
+  <circle cx="466" cy="141" r="11" fill="#be4b68" />
+  <line x1="461.5" y1="136.5" x2="470.5" y2="145.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="470.5" y1="136.5" x2="461.5" y2="145.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+
+  <text x="486" y="137" font-size="12.5" font-weight="700" fill="#88394f">6x-10x too fast in Firefox (Gecko)</text>
+  <text x="486" y="154" font-size="11.5" fill="#475569">1:1 in Zed, line-scroll via GTK3</text>
+
+  <!-- ===================================================================== -->
+  <!-- ROW 3: Fake raw touchpad (BAD)                                        -->
+  <!-- ===================================================================== -->
+  <rect x="20" y="182" width="700" height="62" rx="12" fill="#f9e9ee" stroke="#e2b9c5" stroke-width="1.3" />
+
+  <rect x="32" y="191" width="182" height="44" rx="8" fill="#ffffff" stroke="#e2b9c5" stroke-width="1" />
+  <text x="123" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">uinput fake touchpad</text>
+  <text x="123" y="227" text-anchor="middle" class="mono" font-size="11" fill="#475569">ABS_MT_* fingers</text>
+
+  <line x1="217" y1="213" x2="236" y2="213" stroke="#be4b68" stroke-width="2" />
+  <polygon points="234,208 243,213 234,218" fill="#be4b68" />
+
+  <rect x="245" y="191" width="176" height="44" rx="8" fill="#ffffff" stroke="#e2b9c5" stroke-width="1" />
+  <text x="333" y="210" text-anchor="middle" font-size="12" font-weight="700" fill="#88394f">libinput touchpad driver</text>
+  <text x="333" y="227" text-anchor="middle" font-size="11.5" fill="#475569">intercepts fake fingers</text>
+
+  <line x1="424" y1="213" x2="443" y2="213" stroke="#be4b68" stroke-width="2" />
+  <polygon points="441,208 450,213 441,218" fill="#be4b68" />
+
+  <!-- Red X badge -->
+  <circle cx="466" cy="213" r="11" fill="#be4b68" />
+  <line x1="461.5" y1="208.5" x2="470.5" y2="217.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="470.5" y1="208.5" x2="461.5" y2="217.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+
+  <text x="486" y="209" font-size="12.5" font-weight="700" fill="#88394f">Re-processed by libinput</text>
+  <text x="486" y="226" font-size="11.5" fill="#475569">re-applies thresholds and scaling</text>
+
+  <!-- Subtle divider -->
+  <line x1="20" y1="264" x2="274" y2="264" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5,3" />
+  <text x="370" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" letter-spacing="0.4">INSIDE THE COMPOSITOR</text>
+  <line x1="466" y1="264" x2="720" y2="264" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5,3" />
+
+  <!-- ===================================================================== -->
+  <!-- ROW 4: Compositor-native (GOOD)                                       -->
+  <!-- ===================================================================== -->
+  <rect x="20" y="282" width="700" height="64" rx="12" fill="#e6f6ec" stroke="#1f7a4c" stroke-width="2" />
+
+  <rect x="32" y="292" width="182" height="44" rx="8" fill="#ffffff" stroke="#a7d7bc" stroke-width="1" />
+  <text x="123" y="311" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#14532d">libtouchpadphysics</text>
+  <text x="123" y="328" text-anchor="middle" font-size="11.5" fill="#166534">compositor-native</text>
+
+  <line x1="217" y1="314" x2="236" y2="314" stroke="#1f7a4c" stroke-width="2.2" />
+  <polygon points="234,309 243,314 234,319" fill="#1f7a4c" />
+
+  <rect x="245" y="292" width="176" height="44" rx="8" fill="#ffffff" stroke="#a7d7bc" stroke-width="1" />
+  <text x="333" y="311" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#14532d">SOURCE_FINGER</text>
+  <text x="333" y="328" text-anchor="middle" font-size="11.5" fill="#166534">emitted directly</text>
+
+  <line x1="424" y1="314" x2="443" y2="314" stroke="#1f7a4c" stroke-width="2.2" />
+  <polygon points="441,309 450,314 441,319" fill="#1f7a4c" />
+
+  <!-- Green check badge -->
+  <circle cx="466" cy="314" r="11" fill="#1f7a4c" />
+  <polyline points="460.5,314 464.5,318 472,310" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+
+  <text x="486" y="310" font-size="12.5" font-weight="700" fill="#14532d">1:1 smooth scroll in every app</text>
+  <text x="486" y="327" font-size="11.5" fill="#166534">plus VBlank, focus &amp; XKB state</text>
+</svg>

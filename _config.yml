@@ -24,6 +24,7 @@ description: >- # this means to ignore newlines until "baseurl:"
   We're making the touchpad experience on Linux better. Join us.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://linuxtouchpad.org"
+future: true
 
 # For theme settings see https://github.com/jekyll/minima
 theme: minima
@@ -46,3 +47,4 @@ exclude:
   - .jekyll-cache/
   - Gemfile
   - Gemfile.lock
+  - preview.sh

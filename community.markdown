@@ -34,4 +34,4 @@ Today, several people are actively working on improvements:
 
 [José Exposito](https://joseexposito.me/) - [Touchégg](https://github.com/JoseExposito/touchegg)
 
-[Duane Johnson](https://github.com/canadaduane) - [LinuxTouchpad.org](https://linuxtouchpad.org)
+[Duane Johnson](https://github.com/canadaduane) - [LinuxTouchpad.org](https://linuxtouchpad.org), [libtouchpadphysics](https://github.com/linuxtouchpad/libtouchpadphysics)
